@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person! 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            background: #ffe3e3; 
+            font-family: 'Nunito', sans-serif; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            overflow: hidden; 
+        }
+
+        /* Floating Hearts/Flowers Background */
+        .floating-emoji {
+            position: absolute;
+            top: -10%;
+            z-index: 0;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* The Crown Icon */
+        .crown {
+            font-size: 60px;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* The Main Card */
+        .card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 40px; 
+            box-shadow: 0 15px 0px #ffb3b3; 
+            text-align: center; 
+            max-width: 350px; 
+            width: 85%; 
+            z-index: 10; 
+            border: 8px solid #fff0f0; 
+        }
+
+        /* The Hidden Surprise Page */
+        #surprise-page {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: #ff4d6d; color: white; display: none; 
+            flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; z-index: 100; padding: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        h1 { font-family: 'Fredoka One', cursive; color: #ff4d6d; margin-bottom: 20px; }
+        h2 { font-family: 'Fredoka One', cursive; }
+        
+        .btn { 
+            background: #ff4d6d; 
+            color: white; 
+            border: none; 
+            padding: 15px 30px; 
+            border-radius: 50px; 
+            font-family: 'Fredoka One', cursive; 
+            font-size: 1.1rem; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            box-shadow: 0 5px 0 #c9184a; 
+            margin-top: 15px;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #c9184a; }
+
+        .close-btn { background: white; color: #ff4d6d; margin-top: 30px; padding: 10px 20px; box-shadow: 0 5px 0 #e0e0e0; }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <div class="crown">👑</div>
+        <h1>Happy Women's Day Meri Mutu!</h1>
+        <p style="color:#7a4a4a; font-weight:700;">To the girl who makes my world brighter every single day. I have a little something to tell you, mayalu...</p>
+        <button class="btn" onclick="showSurprise()">Click for a Surprise ✨</button>
+    </div>
+
+    <div id="surprise-page">
+        <div style="font-size: 80px; margin-bottom: 20px;">💖</div>
+        <h2 style="font-size: 3rem; margin: 0;">I Love You Chrishtuu 💌</h2>
+        <p style="font-size: 1.4rem; max-width: 500px; font-weight: bold;">
+            Every day with you is a great blessing. Thank you for being the amazing, intelligent, and beautiful person that you are. You make my life way better just by existing and being mine.
+        </p>
+        <button class="btn close-btn" onclick="closeSurprise()">Back to Start</button>
+    </div>
+
+    <script>
+        // Falling emoji background
+        const emojis = ['🌸', '💖', '✨', '🌷', '❤️'];
+        function createEmoji() {
+            const emoji = document.createElement('div');
+            emoji.classList.add('floating-emoji');
+            emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + "vw";
+            emoji.style.animationDuration = Math.random() * 3 + 2 + "s";
+            emoji.style.opacity = Math.random();
+            emoji.style.fontSize = Math.random() * 20 + 10 + "px";
+            document.body.appendChild(emoji);
+            setTimeout(() => { emoji.remove(); }, 5000);
+        }
+        setInterval(createEmoji, 300);
+
+        function showSurprise() {
+            document.getElementById('surprise-page').style.display = 'flex';
+            document.getElementById('main-card').style.display = 'none';
+        }
+        function closeSurprise() {
+            document.getElementById('surprise-page').style.display = 'none';
+            document.getElementById('main-card').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
